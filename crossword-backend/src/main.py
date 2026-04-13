@@ -1,8 +1,22 @@
 from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, Query
+from fastapi.middleware.cors import CORSMiddleware
 from src.utilities import extract_clues, finalize_with_blocks, generate_crossword
 
 app = FastAPI(title="G9 Crossword")
+
+origins = [
+    "http://localhost:5173",   
+    "http://127.0.0.1:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,      
+    allow_credentials=True,
+    allow_methods=["*"],         
+    allow_headers=["*"],        
+)
 
 
 def _placement_to_dict(n: int, p) -> Dict[str, Any]:
