@@ -25,7 +25,7 @@ export default function Generate() {
             </FieldLabel>
             <Textarea
               id="word-list"
-              placeholder={`Type or paste your list of words here\n\nExample:\nalgorithm, a set of steps a computer follows to solve a problem\nactuator, a device that moves or controls a part of a machine\ndataset, a collection of data used for analysis or training`}
+              placeholder={`Type or paste your list of words here seprated by comma\n\nExample:\nartificial, intelligence, agent, search, actuator, graph, heuristic, constraint, backtracking, python,`}
               className="h-48 resize-none"
             />
           </Field>

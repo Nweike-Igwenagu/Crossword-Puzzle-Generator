@@ -1,4 +1,5 @@
 import { MainLayout } from "../../components/main-layout";
+
 import { LetterGrid } from "./grid-letter";
 
 export default function Generated() {
@@ -24,14 +25,20 @@ export default function Generated() {
     <MainLayout>
       <h1 className="text-4xl font-semibold">Crossword puzzle generator</h1>
 
-      <section className="mt-8 flex flex-col gap-8">
-        <h2 className="text-xl font-semibold">AI Crossword Puzzle</h2>
+      <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+        <div className="mt-8 flex flex-col gap-8">
+          <h2 className="text-xl font-semibold">AI Crossword Puzzle</h2>
 
-        {/* <div className='h-[40rem] w-[40rem] flex items-center bg-gray-100 justify-center'>
-          <p>Crossword puzzle grid</p>
-        </div> */}
+          <LetterGrid grid={grid} />
+        </div>
 
-        <LetterGrid grid={grid} />
+        <div className="flex justify-center lg:justify-end">
+          <img
+            src="/images/crossword-puzzle-hero4.webp"
+            alt="Crossword puzzle illustration"
+            className="h-auto w-full max-w-xl object-contain"
+          />
+        </div>
       </section>
     </MainLayout>
   );

@@ -35,7 +35,7 @@ function TeamCard({ member }: { member: TeamMember }) {
       </Avatar>
 
       <div className="min-w-0">
-        <p className="truncate text-lg font-semibold">{displayName}</p>
+        <p className="truncate text-lg font-medium">{displayName}</p>
         <p className="text-sm text-muted-foreground">{member.regNo}</p>
       </div>
     </div>

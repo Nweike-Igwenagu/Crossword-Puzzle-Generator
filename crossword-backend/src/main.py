@@ -1,7 +1,5 @@
 from typing import Any, Dict, List, Optional
-
 from fastapi import FastAPI, Query
-
 from src.utilities import extract_clues, finalize_with_blocks, generate_crossword
 
 app = FastAPI(title="G9 Crossword")
