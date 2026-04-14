@@ -6,16 +6,16 @@ from src.utilities import extract_clues, finalize_with_blocks, generate_crosswor
 app = FastAPI(title="G9 Crossword")
 
 origins = [
-    "http://localhost:5173",   
+    "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,      
+    allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],         
-    allow_headers=["*"],        
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -93,34 +93,4 @@ def get_crossword(
 
 @app.get("/")
 def root():
-    words = [
-        "artificial",
-        "intelligence",
-        "agent",
-        "search",
-        "actuator",
-        "graph",
-        "heuristic",
-        "constraint",
-        "backtracking",
-        "python",
-    ]
-
-    cw = generate_crossword(words, rows=15, cols=15, seed=7, max_nodes=250_000)
-    cw_blocks = finalize_with_blocks(cw)
-
-    print("=== GRID (with blocks) ===")
-    print(cw_blocks.render())
-
-    print("\n=== GRID (pretty) ===")
-    print(cw_blocks.render_pretty())
-
-    across, down = extract_clues(cw)
-    print("\n=== PLACEMENTS (answer key) ===")
-    for n, p in across:
-        print(f"{n:>2} ACROSS @ ({p.r},{p.c}) : {p.word}")
-    for n, p in down:
-        print(f"{n:>2} DOWN   @ ({p.r},{p.c}) : {p.word}")
-
-    print(f"\nPlaced {len(cw.placements)} / {len(set(w.upper() for w in words))} words")
     return {"message: Welcome to Crossword Puzzle Generator by Group 9"}

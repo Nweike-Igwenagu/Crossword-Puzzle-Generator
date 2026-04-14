@@ -5,24 +5,26 @@ export default function Navbar() {
   return (
     <nav className="flex h-16 items-center justify-between">
       <Link to="/" className="inline-flex items-center">
-        <h1 className="text-xl font-bold tracking-tight">G9 Crossword</h1>
+        <img src="images/logo.png" alt="" />
       </Link>
 
       <div className="hidden items-center gap-6 md:flex">
         <Link to="/" className="font-medium hover:opacity-80">
           Home
         </Link>
-        <Link to="/create" className="font-medium hover:opacity-80">
-          Create
+        <Link to="/" className="font-medium hover:opacity-80">
+          About
         </Link>
-        <Link to="/play" className="font-medium hover:opacity-80">
-          Play
+        <Link to="/team" className="font-medium hover:opacity-80">
+          Team
         </Link>
       </div>
 
-      <Button className="bg-black text-white hover:bg-black/90">
-        Generate
-      </Button>
+      <Link to="/generate">
+        <Button className="bg-[#B85561] text-[#FFFFFF] hover:bg-black/90">
+          Generate
+        </Button>
+      </Link>
     </nav>
   );
 }
